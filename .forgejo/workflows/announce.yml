@@ -8,9 +8,17 @@ on:
         description: "Release tag to announce (e.g. v1.8.1)"
         required: true
 jobs:
-  # Reddit only. Unlike LenoreFin this repo has no scripts/post_to_patreon.py
-  # and never had a Patreon job — just as well, since Patreon's public API v2
-  # is read-only for posts and that integration has been dead since 2026-05-28.
+  # Patreon's API is read-only for posts, so this does not post: lenore-ci
+  # opens a forge issue on this repo holding a paste-ready post (built from
+  # scripts/reddit_post_template.md). Post it by hand, then close the issue.
+  # Runs for every stable release, patches included; prereleases are skipped.
+  patreon:
+    uses: lenore/lenore-ci/.forgejo/workflows/announce.yml@v1
+    with:
+      tag: ${{ github.event.release.tag_name || inputs.tag }}
+      target: patreon
+      dry_run: false
+    secrets: inherit
   reddit:
     uses: lenore/lenore-ci/.forgejo/workflows/announce.yml@v1
     with:
