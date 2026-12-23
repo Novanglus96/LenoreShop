@@ -18,6 +18,7 @@ these files are ~10 lines each.
 | `announce.yml` | `announce.yml@v1` (`target: reddit`) | `release: published`, or dispatch by tag |
 | `pr-title-lint.yml` | `pr-title-lint.yml@v1` | `pull_request` |
 | `tests.yml` | `tests.yml@v1` | `pull_request` |
+| `security.yml` | `security.yml@v1` (`Dockerfile` + `frontend` lockfile, blocking) | `pull_request`, or dispatch |
 
 `tests.yml` overrides all three of the reusable workflow's defaults, which
 assume LenoreChore's setup: this repo runs Django's test runner rather than

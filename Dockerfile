@@ -16,13 +16,15 @@ RUN npm run build
 #  Final  #
 ##########
 
-FROM python:3.11.4-slim-bookworm
+FROM python:3.11.18-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39
 
 LABEL maintainer="John Adams"
 LABEL version="1.9.2"
 
-# Install system dependencies: nginx, supervisord, db clients, netcat
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install system dependencies: nginx, supervisord, db clients, netcat. The
+# upgrade pulls Debian security fixes newer than the base image (the scan
+# fails on fixable ones).
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     gcc \
     netcat-openbsd \
     postgresql-client \
@@ -49,7 +51,9 @@ COPY backend/logos/logov2.png $APP_HOME/staticfiles/logov2.png
 
 # Install Python dependencies
 COPY backend/requirements.txt .
-RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
+# setuptools is upgraded because the base image's copy vendors vulnerable
+# wheel and jaraco.context (the scan fails on them).
+RUN pip install --upgrade pip setuptools && pip install --no-cache-dir -r requirements.txt
 
 # Copy built frontend from stage 1
 COPY --from=frontend-builder /app/dist /app/frontend/dist
