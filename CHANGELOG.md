@@ -1,3 +1,10 @@
+## [1.9.3](https://github.com/Novanglus96/LenoreShop/compare/v1.9.2...v1.9.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **security:** add the blocking security scan and fix what it finds ([a692717](https://github.com/Novanglus96/LenoreShop/commit/a69271766e4b43413c634eaf864a1a454e894848))
+
 ## [1.9.2](https://github.com/Novanglus96/LenoreShop/compare/v1.9.1...v1.9.2) (2026-08-17)
 
 
