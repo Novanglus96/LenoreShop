@@ -1,3 +1,10 @@
+## [1.9.4](https://github.com/Novanglus96/LenoreShop/compare/v1.9.3...v1.9.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* don't start a Celery worker the app doesn't have ([89aa4eb](https://github.com/Novanglus96/LenoreShop/commit/89aa4eb9ec5c445fb21fcfba7c68978d4cf2ec13))
+
 ## [1.9.3](https://github.com/Novanglus96/LenoreShop/compare/v1.9.2...v1.9.3) (2026-12-23)
 
 
