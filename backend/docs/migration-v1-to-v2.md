@@ -76,7 +76,7 @@ SQL_PASSWORD=somepassword
 SQL_HOST=db
 SQL_PORT=5432
 
-# Optional: Redis (enables caching and background worker)
+# Optional: Redis (backs the real-time channels layer)
 # REDIS_URL=redis://redis:6379/0
 
 # Optional: exposed port (default 7000)
