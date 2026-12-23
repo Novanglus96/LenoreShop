@@ -59,24 +59,13 @@ stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 EOF
 
-# Add Celery worker only if Redis is configured
+# Redis, when configured, backs the channels layer (settings.py), so
+# real-time updates go through it instead of process memory. There is no
+# Celery app in this project, so no worker is started.
 if [ -n "$REDIS_URL" ]; then
-    echo "Redis configured — enabling cache and background worker."
-    cat >> "$SUPERVISOR_CONF" << 'EOF'
-
-[program:celery]
-command=celery -A backend worker --loglevel=info
-directory=/home/app/web
-autostart=true
-autorestart=true
-priority=30
-stdout_logfile=/dev/stdout
-stdout_logfile_maxbytes=0
-stderr_logfile=/dev/stderr
-stderr_logfile_maxbytes=0
-EOF
+    echo "Redis configured — using it for the channels layer."
 else
-    echo "No REDIS_URL — starting without cache or background worker."
+    echo "No REDIS_URL — using the in-memory channels layer."
 fi
 
 exec supervisord -c "$SUPERVISOR_CONF"
