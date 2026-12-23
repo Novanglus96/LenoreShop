@@ -154,9 +154,9 @@ class UserSchema(Schema):
 
     username: str
     is_authenticated: bool
-    email: str = None
-    first_name: str = None
-    last_name: str = None
+    email: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
 
 
 class StoreIn(Schema):
@@ -228,8 +228,8 @@ class ItemIn(Schema):
     """
 
     name: str
-    matches: str = None
-    aisle: Optional[AisleOut]
+    matches: Optional[str] = None
+    aisle: Optional[AisleOut] = None
 
 
 class ItemOut(Schema):
@@ -249,10 +249,10 @@ class ItemOut(Schema):
 
     id: int
     name: str
-    matches: str = None
-    aisle: Optional[AisleOut]
-    image_url: str = None
-    thumbnail_url: str = None
+    matches: Optional[str] = None
+    aisle: Optional[AisleOut] = None
+    image_url: Optional[str] = None
+    thumbnail_url: Optional[str] = None
 
     @staticmethod
     def resolve_image_url(obj):
@@ -260,6 +260,13 @@ class ItemOut(Schema):
         Returns:
             (str): The media path of the full photo, or None.
         """
+        # django-ninja 1.x runs resolvers on every validation, not only
+        # from_orm: on kwargs (a dict) when built by hand, and on the finished
+        # schema when it is nested in another one. Keep the value already set.
+        if isinstance(obj, dict):
+            return obj.get("image_url")
+        if isinstance(obj, Schema):
+            return getattr(obj, "image_url")
         return image_path(obj.image)
 
     @staticmethod
@@ -268,6 +275,13 @@ class ItemOut(Schema):
         Returns:
             (str): The media path of the thumbnail, or None.
         """
+        # django-ninja 1.x runs resolvers on every validation, not only
+        # from_orm: on kwargs (a dict) when built by hand, and on the finished
+        # schema when it is nested in another one. Keep the value already set.
+        if isinstance(obj, dict):
+            return obj.get("thumbnail_url")
+        if isinstance(obj, Schema):
+            return getattr(obj, "thumbnail_url")
         return image_path(obj.thumbnail)
 
 
@@ -304,8 +318,8 @@ class ListItemIn(Schema):
 
     qty: int = 1
     purchased: bool = False
-    notes: str = None
-    purch_date: date = None
+    notes: Optional[str] = None
+    purch_date: Optional[date] = None
     item_id: int
     aisle_id: int
     shopping_list_id: int
@@ -330,8 +344,8 @@ class ListItemOut(Schema):
     id: int
     qty: int = 1
     purchased: bool = False
-    notes: str = None
-    purch_date: date = None
+    notes: Optional[str] = None
+    purch_date: Optional[date] = None
     item_id: int
     aisle_id: int
     shopping_list_id: int
@@ -458,7 +472,7 @@ class FreezerIn(Schema):
     """
 
     name: str
-    location: str = None
+    location: Optional[str] = None
 
 
 class FreezerPreviewItem(Schema):
@@ -473,7 +487,7 @@ class FreezerPreviewItem(Schema):
     """
 
     name: str
-    days_until_discard: int = None
+    days_until_discard: Optional[int] = None
     is_expired: bool = False
 
 
@@ -495,7 +509,7 @@ class FreezerOut(Schema):
 
     id: int
     name: str
-    location: str = None
+    location: Optional[str] = None
     totalitems: int = 0
     totalexpired: int = 0
     totalexpiring: int = 0
@@ -538,10 +552,10 @@ class FreezerItemIn(Schema):
 
     name: str
     qty: int = 1
-    unit: str = None
-    date_added: date = None
-    discard_date: date = None
-    notes: str = None
+    unit: Optional[str] = None
+    date_added: Optional[date] = None
+    discard_date: Optional[date] = None
+    notes: Optional[str] = None
     freezer_id: int
 
 
@@ -571,15 +585,15 @@ class FreezerItemOut(Schema):
     id: int
     name: str
     qty: int = 1
-    unit: str = None
-    date_added: date = None
-    discard_date: date = None
-    notes: str = None
+    unit: Optional[str] = None
+    date_added: Optional[date] = None
+    discard_date: Optional[date] = None
+    notes: Optional[str] = None
     freezer_id: int
-    days_until_discard: int = None
+    days_until_discard: Optional[int] = None
     is_expired: bool = False
-    image_url: str = None
-    thumbnail_url: str = None
+    image_url: Optional[str] = None
+    thumbnail_url: Optional[str] = None
 
     @staticmethod
     def resolve_image_url(obj):
@@ -587,6 +601,13 @@ class FreezerItemOut(Schema):
         Returns:
             (str): The media path of the full photo, or None.
         """
+        # django-ninja 1.x runs resolvers on every validation, not only
+        # from_orm: on kwargs (a dict) when built by hand, and on the finished
+        # schema when it is nested in another one. Keep the value already set.
+        if isinstance(obj, dict):
+            return obj.get("image_url")
+        if isinstance(obj, Schema):
+            return getattr(obj, "image_url")
         return image_path(obj.image)
 
     @staticmethod
@@ -595,6 +616,13 @@ class FreezerItemOut(Schema):
         Returns:
             (str): The media path of the thumbnail, or None.
         """
+        # django-ninja 1.x runs resolvers on every validation, not only
+        # from_orm: on kwargs (a dict) when built by hand, and on the finished
+        # schema when it is nested in another one. Keep the value already set.
+        if isinstance(obj, dict):
+            return obj.get("thumbnail_url")
+        if isinstance(obj, Schema):
+            return getattr(obj, "thumbnail_url")
         return image_path(obj.thumbnail)
 
 
@@ -620,7 +648,7 @@ class FreezerItemTransferIn(Schema):
     """
 
     freezer_id: int
-    qty: int = None
+    qty: Optional[int] = None
 
 
 class FreezerItemChangeOut(Schema):
@@ -645,8 +673,8 @@ class FreezerItemChangeOut(Schema):
 
     removed: bool = False
     remaining: int = 0
-    item: FreezerItemOut = None
-    created: FreezerItemOut = None
+    item: Optional[FreezerItemOut] = None
+    created: Optional[FreezerItemOut] = None
 
 
 class FreezerLogOut(Schema):
@@ -673,11 +701,11 @@ class FreezerLogOut(Schema):
     action: str
     name: str
     qty: int = 1
-    unit: str = None
+    unit: Optional[str] = None
     freezer_name: str
-    to_freezer_name: str = None
-    freezer_id: int = None
-    freezeritem_id: int = None
+    to_freezer_name: Optional[str] = None
+    freezer_id: Optional[int] = None
+    freezeritem_id: Optional[int] = None
     occurred: datetime
 
 
@@ -717,7 +745,7 @@ class FreezerFull(Schema):
 
     id: int
     name: str
-    location: str = None
+    location: Optional[str] = None
     freezeritems: List[FreezerItemOut]
     totalitems: int
     totalexpired: int
@@ -1054,7 +1082,8 @@ def get_shoppinglistfull(request, shoppinglist_id: int):
                 # off: it is redundant here (the row already sits under an aisle)
                 # and resolving it would cost two queries per row. The image
                 # paths have to be passed explicitly for the same reason — the
-                # ItemOut resolvers only run under from_orm.
+                # ItemOut resolvers get the kwargs here, not the Item, and
+                # hand back what was passed.
                 item=ItemOut(
                     id=listitem.item.id,
                     name=listitem.item.name,
@@ -1080,7 +1109,8 @@ def get_shoppinglistfull(request, shoppinglist_id: int):
                 # off: it is redundant here (the row already sits under an aisle)
                 # and resolving it would cost two queries per row. The image
                 # paths have to be passed explicitly for the same reason — the
-                # ItemOut resolvers only run under from_orm.
+                # ItemOut resolvers get the kwargs here, not the Item, and
+                # hand back what was passed.
                 item=ItemOut(
                     id=listitem.item.id,
                     name=listitem.item.name,
